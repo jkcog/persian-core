@@ -122,3 +122,13 @@ script-level homographs (both spelled کن with no diacritics), and kardan's
 far more common forms already own every prefixed/suffixed combination
 verbs.js generates for that spelling, so only the bare infinitive could be
 added without a collision.
+
+**Typed short و is kept (2026-12-23)**: `toMacron` used to resolve a bare
+`'o'` for و to the long vowel. That turned ten common words that
+finglish-subs had right into long forms: تو, برو, چطور, جلو, بگو, رو, خود,
+خودم, خودت and خودش. It now keeps the short vowel and still returns
+`ambiguous: true`. اومدم and اومدیم go the other way (harf-bezan's `omadam`
+is a long و), so they are pinned in `reconciled-entries.mjs`.
+
+تو is also a homograph: "you" is `to` and "in/inside" is `tū`. Both now have
+entries, split by part of speech. The author confirmed `to` and `boro`.

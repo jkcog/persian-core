@@ -82,13 +82,11 @@ const SOUNDS = {
   و: [
     ...consonant('v'),
     ...long('ū', 'oo', 'u'), // 'u': extension, harf-bezan's "unjā" convention
-    // extension: a bare 'o' is genuinely ambiguous between long and short -
-    // both options match the identical input, so alignVowels's widened
-    // ambiguity check (below) correctly flags it rather than silently
-    // picking one. Long listed first so an existing caller that ignores
-    // `ambiguous` keeps today's output where it happened to be right.
-    { latin: 'o', kind: 'long' },
+    // extension: a bare 'o' can be a short vowel (برو "boro") or a casual
+    // spelling of the long one (اومدم "omadam"). Short is listed first so a
+    // caller that ignores `ambiguous` keeps the vowel as it was typed.
     { latin: 'o', kind: 'short' },
+    { latin: 'o', kind: 'long' },
     { latin: '', kind: 'silent' },
   ],
   ه: [

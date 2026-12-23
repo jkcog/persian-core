@@ -65,13 +65,12 @@ Per `vowelSlots.js`'s `SOUNDS` table:
 
 Per `vowelSlots.js`: consonant **v** (word-initial or after a vowel letter),
 long vowel **ū** (→ `oo` in ASCII, e.g. دوست → dūst), or **silent** (the
-specific خوا- cluster: خواهر → khāhar, not khvāhar). و is never written as a
-plain short `o` in the canonical form — a word that sounds like short o today
-(چون "chon") still stores `chūn` canonically if that's underlyingly a long
-vowel, or `ch + short o` if it's genuinely a short-vowel slot the letter و
-doesn't carry. **Judgement call, needs native review per entry**: several of
-the audit's disagreements (چون chon/choon, دروغ dorūgh/dorogh) are exactly
-this ambiguity and are not resolved by this spec — see
+specific خوا- cluster: خواهر → khāhar, not khvāhar). It can also be a
+genuinely short **o** (برو → boro, تو "you" → to), stored as a plain `o`.
+A transliteration that writes a bare `o` doesn't say which, because some
+repos also use it for the long vowel (اومدم "omadam" → ūmadam). `toMacron`
+keeps the `o` as typed and returns `ambiguous: true`; words where that is
+wrong are pinned by hand in `scripts/reconciled-entries.mjs`. See
 `RECONCILIATION.md`.
 
 ### ی (ye)

@@ -13,6 +13,7 @@ export const RECONCILED_KEYS = [
   'خورد', 'خوردم', 'خوردن', 'می‌خورم', 'نخوردم', 'نمی‌خورم',
   'دروغ', 'چون', 'و', 'خورشید', 'دو', 'دوشنبه',
   'کندن',
+  'تو', 'برو', 'اومدم', 'اومدیم',
 ];
 
 export const RECONCILED_ENTRIES = [
@@ -353,5 +354,63 @@ export const RECONCILED_ENTRIES = [
     gloss: 'to dig/pull/pluck',
     reviewed: false,
     flag: 'no sibling-repo source and no vowel letters for toMacron to check - high-confidence guess, not native-verified',
+  },
+  // --- تو is two words, and برو has a short و (2026-12-23) ---
+  {
+    persian: 'تو',
+    canonical: 'to',
+    register: 'colloquial',
+    pos: 'pronoun',
+    gloss: 'you(sg.)',
+    reviewed: true, // author confirmed: short و
+    parts: [{ fin: 'to', role: 'plain', gloss: 'you' }],
+    sources: { harfBezan: 'l02-27' },
+  },
+  {
+    persian: 'تو',
+    canonical: 'tū',
+    register: 'colloquial',
+    pos: 'preposition',
+    gloss: 'in/inside',
+    reviewed: false,
+    flag: 'added by hand, no sibling-repo source - same spelling as تو "you" but a long و',
+  },
+  {
+    persian: 'برو',
+    canonical: 'boro',
+    register: 'formal',
+    pos: 'other',
+    gloss: 'go!',
+    reviewed: true, // author confirmed: short و
+  },
+  // harf-bezan writes these with a single 'o' (omadam) but the و is long, so
+  // they can't go through toMacron, which keeps a typed 'o' short.
+  {
+    persian: 'اومدم',
+    canonical: 'ūmadam',
+    register: 'colloquial',
+    pos: 'verb',
+    gloss: 'I came',
+    reviewed: false,
+    parts: [
+      { fin: 'omad', role: 'stem', gloss: 'came (past stem)' },
+      { fin: 'am', role: 'ending', gloss: 'I' },
+    ],
+    sources: { harfBezan: 'l04-18' },
+    flag: "long و kept by hand - harf-bezan's omadam uses 'o' for the long vowel",
+  },
+  {
+    persian: 'اومدیم',
+    canonical: 'ūmadīm',
+    register: 'colloquial',
+    pos: 'verb',
+    gloss: 'came (past stem) + we',
+    reviewed: false,
+    parts: [
+      { fin: 'omad', role: 'stem', gloss: 'came (past stem)' },
+      { fin: 'im', role: 'ending', gloss: 'we' },
+    ],
+    sources: { harfBezan: 'l04-27' },
+    flag: "long و kept by hand - harf-bezan's omadim uses 'o' for the long vowel",
   },
 ];

@@ -37,7 +37,7 @@ validateEntry({ persian: 'کتاب', canonical: 'ketāb', register: 'formal', po
   can't align confidently it returns `{ ok: false }` or `ambiguous: true`
   rather than a guess.
 - `lookup(persian, { pos, register })` and `all()` read the seed lexicon
-  (`src/lexicon/seed.json`, 615 entries). Every entry is `reviewed: false`;
+  (`src/lexicon/seed.json`, 617 entries). Entries are `reviewed: false` unless the author confirmed them;
   `src/lexicon/seed.notes.md` lists which ones are a guess and why.
 
 ## Regenerating the seed lexicon

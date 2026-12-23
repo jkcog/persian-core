@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validateEntry } from './schema.js';
 import { all, lookup } from './index.js';
+import { toAscii } from '../translit/macron.js';
 import { RECONCILED_ENTRIES } from '../../scripts/reconciled-entries.mjs';
 
 const seed = all();
@@ -53,6 +54,32 @@ describe('seed.json', () => {
   it('gives the و register pair both a formal and a colloquial entry', () => {
     const entries = lookup('و');
     expect(entries.map((e) => e.register).sort()).toEqual(['colloquial', 'formal']);
+  });
+
+  // These ten were stored with a long ū until 2026-12-23, so finglish-subs
+  // showed "boroo", "khoodam" and so on.
+  it.each([
+    ['برو', 'boro'],
+    ['چطور', 'chetor'],
+    ['جلو', 'jelo'],
+    ['بگو', 'bego'],
+    ['رو', 'ro'],
+    ['خود', 'khod'],
+    ['خودم', 'khodam'],
+    ['خودت', 'khodat'],
+    ['خودش', 'khodash'],
+  ])('spells %s with a short o: %s', (persian, ascii) => {
+    expect(lookup(persian).map((e) => toAscii(e.canonical))).toEqual([ascii]);
+  });
+
+  it('keeps تو "you" and تو "in" as separate entries', () => {
+    expect(lookup('تو', { pos: 'pronoun' }).map((e) => toAscii(e.canonical))).toEqual(['to']);
+    expect(lookup('تو', { pos: 'preposition' }).map((e) => toAscii(e.canonical))).toEqual(['too']);
+  });
+
+  it('keeps the long و in اومدم and اومدیم', () => {
+    expect(lookup('اومدم').map((e) => e.canonical)).toEqual(['ūmadam']);
+    expect(lookup('اومدیم').map((e) => e.canonical)).toEqual(['ūmadīm']);
   });
 
   it('every noghteh-sourced entry aligned cleanly (no fallback canonical)', () => {
