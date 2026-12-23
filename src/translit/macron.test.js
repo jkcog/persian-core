@@ -19,8 +19,8 @@ describe('toAscii', () => {
 // encodes - it does not and cannot correct a wrong vowel choice, or recover
 // a vowel length an ASCII spelling never wrote down. A bare 'o' for و is a
 // special case of that last point: it's genuinely ambiguous between long
-// and short (see the SOUNDS table in vowelSlots.js), so toMacron flags it
-// (`ambiguous: true`) rather than guessing. That's exactly why
+// and short (see the SOUNDS table in vowelSlots.js), so toMacron keeps the
+// 'o' as typed and flags it (`ambiguous: true`). That's exactly why
 // docs/RECONCILIATION.md resolves the 15 audited disagreements by hand
 // (scripts/reconciled-entries.mjs) instead of trusting toMacron to pick a
 // side. These tests cover every one of those 15 words, run through each
@@ -33,17 +33,14 @@ describe('toMacron', () => {
     ['غذا', 'Ghazā', 'ghazā', false],
     ['برم', 'beram', 'beram', false],
     ['برم', 'baram', 'baram', false],
-    // a bare 'o' for و is genuinely ambiguous between long and short (not
-    // just a spelling convention) - بخورم really is short, but toMacron
-    // can't know that from the spelling alone, so it defaults to the long
-    // reading (unchanged from before) and now honestly flags it instead of
-    // guessing silently. See docs/RECONCILIATION.md and reconciled-entries.mjs.
-    ['بخورم', 'bokhoram', 'bokhūram', true],
-    ['بخورم', 'bekhoram', 'bekhūram', true],
+    // a bare 'o' for و could be short or a casual spelling of the long vowel.
+    // toMacron keeps it short, as typed, and flags it either way.
+    ['بخورم', 'bokhoram', 'bokhoram', true],
+    ['بخورم', 'bekhoram', 'bekhoram', true],
     ['دروغ', 'Dorūgh', 'dorūgh', false],
-    ['چون', 'chon', 'chūn', true], // same ambiguity - چون is also genuinely short (see reconciled-entries.mjs), toMacron still can't tell
+    ['چون', 'chon', 'chon', true],
     ['چون', 'choon', 'chūn', false], // explicit 'oo' is unambiguously long
-    ['و', 'o', 'ū', true],
+    ['و', 'o', 'o', true],
     ['بره', 'Barreh', 'barreh', false],
     ['بره', 'bere', 'bereh', false], // final silent ه is always -eh canonically (docs/SPEC.md §1)
     ['بره', 'bareh', 'bareh', false],
@@ -55,6 +52,20 @@ describe('toMacron', () => {
     expect(result.ok).toBe(true);
     expect(result.canonical).toBe(expected);
     expect(result.ambiguous).toBe(ambiguous);
+  });
+
+  it.each([
+    ['تو', 'to', 'to'],
+    ['برو', 'boro', 'boro'],
+    ['خوردیم', 'khordim', 'khordīm'],
+    ['نمی‌خورد', 'nemikhorad', 'nemīkhorad'],
+  ])('keeps the short o typed for %s', (persian, typed, expected) => {
+    expect(toMacron(persian, typed)).toMatchObject({ ok: true, canonical: expected });
+  });
+
+  it("can't tell when a bare 'o' stands for a long و (اومدم), so that needs a hand decision", () => {
+    expect(toMacron('اومدم', 'omadam')).toEqual({ ok: true, canonical: 'omadam', ambiguous: true });
+    expect(toMacron('اومدم', 'oomadam')).toEqual({ ok: true, canonical: 'ūmadam', ambiguous: false });
   });
 
   // Three of the fifteen can't be aligned at all - each for a different

@@ -1131,11 +1131,11 @@
   },
   {
     "persian": "برو",
-    "canonical": "borū",
+    "canonical": "boro",
     "register": "formal",
     "pos": "other",
     "gloss": "go!",
-    "reviewed": false
+    "reviewed": true
   },
   {
     "persian": "بری",
@@ -1304,7 +1304,7 @@
   },
   {
     "persian": "بگو",
-    "canonical": "begū",
+    "canonical": "bego",
     "register": "formal",
     "pos": "other",
     "gloss": "say!/tell!",
@@ -2002,9 +2002,17 @@
     "persian": "تو",
     "canonical": "tū",
     "register": "colloquial",
-    "pos": "other",
+    "pos": "preposition",
+    "gloss": "in/inside",
+    "reviewed": false
+  },
+  {
+    "persian": "تو",
+    "canonical": "to",
+    "register": "colloquial",
+    "pos": "pronoun",
     "gloss": "you(sg.)",
-    "reviewed": false,
+    "reviewed": true,
     "parts": [
       {
         "fin": "to",
@@ -2126,7 +2134,7 @@
   },
   {
     "persian": "جلو",
-    "canonical": "jelū",
+    "canonical": "jelo",
     "register": "formal",
     "pos": "other",
     "gloss": "front/ahead",
@@ -2252,7 +2260,7 @@
   },
   {
     "persian": "چطور",
-    "canonical": "chetūr",
+    "canonical": "chetor",
     "register": "formal",
     "pos": "other",
     "gloss": "how",
@@ -2669,7 +2677,7 @@
   },
   {
     "persian": "خود",
-    "canonical": "khūd",
+    "canonical": "khod",
     "register": "formal",
     "pos": "other",
     "gloss": "self",
@@ -2677,7 +2685,7 @@
   },
   {
     "persian": "خودت",
-    "canonical": "khūdat",
+    "canonical": "khodat",
     "register": "formal",
     "pos": "other",
     "gloss": "yourself",
@@ -2685,7 +2693,7 @@
   },
   {
     "persian": "خودش",
-    "canonical": "khūdash",
+    "canonical": "khodash",
     "register": "formal",
     "pos": "other",
     "gloss": "himself/herself",
@@ -2693,7 +2701,7 @@
   },
   {
     "persian": "خودم",
-    "canonical": "khūdam",
+    "canonical": "khodam",
     "register": "formal",
     "pos": "other",
     "gloss": "myself",
@@ -3093,14 +3101,6 @@
     }
   },
   {
-    "persian": "کندن",
-    "canonical": "kandan",
-    "register": "formal",
-    "pos": "verb",
-    "gloss": "to dig/pull/pluck",
-    "reviewed": false
-  },
-  {
     "persian": "دوغ",
     "canonical": "dūgh",
     "register": "formal",
@@ -3371,7 +3371,7 @@
   },
   {
     "persian": "رو",
-    "canonical": "rū",
+    "canonical": "ro",
     "register": "formal",
     "pos": "other",
     "gloss": "(object marker/colloq.)",
@@ -4783,6 +4783,14 @@
     "register": "formal",
     "pos": "other",
     "gloss": "does",
+    "reviewed": false
+  },
+  {
+    "persian": "کندن",
+    "canonical": "kandan",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "to dig/pull/pluck",
     "reviewed": false
   },
   {

@@ -30,7 +30,8 @@ const LONG_VOWEL_FOR = { ا: 'ā', آ: 'ā', و: 'ū', ی: 'ī', ه: 'eh' };
  * (the input doesn't match this Persian spelling at all); `ambiguous` is
  * true when alignment succeeded but more than one equally-simple reading
  * exists - callers should treat that as a guess needing review, not a
- * confident answer.
+ * confident answer. For a bare 'o' on و the guess is the short vowel, i.e.
+ * the spelling as typed.
  */
 export const toMacron = (persian, transliteration) => {
   // ZWNJ is a rendering joiner, never a sound - strip it before aligning,
