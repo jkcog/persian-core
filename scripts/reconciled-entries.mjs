@@ -14,7 +14,12 @@ export const RECONCILED_KEYS = [
   'دروغ', 'چون', 'و', 'خورشید', 'دو', 'دوشنبه',
   'کندن',
   'تو', 'برو', 'اومدم', 'اومدیم',
+  'آقای', 'برای', 'پایین', 'توی', 'روی', 'واقعا', 'حتی', 'سوال', 'خیلی', 'اولین',
+  'می‌بینم', 'یه', 'نخریدم', 'مال',
+  'ژله', 'مچ', 'موز', 'گوجه', 'قصه', 'البته', 'متشکرم', 'یعنی', 'کی',
 ];
+
+const PINNED = "long vowels written by hand - toMacron can't place them from the ASCII spelling";
 
 export const RECONCILED_ENTRIES = [
   // --- homographs (docs/RECONCILIATION.md "Homographs") ---
@@ -37,7 +42,7 @@ export const RECONCILED_ENTRIES = [
     parts: [
       { fin: 'be', role: 'prefix', gloss: "'to' (subjunctive)" },
       { fin: 'r', role: 'stem', gloss: 'go' },
-      { fin: 'e', role: 'ending', gloss: 'he/she' },
+      { fin: 'eh', role: 'ending', gloss: 'he/she' },
     ],
     sources: { harfBezan: 'l02-17' },
   },
@@ -152,7 +157,7 @@ export const RECONCILED_ENTRIES = [
     parts: [
       { fin: 'bo', role: 'prefix', gloss: "'to' (subjunctive)" },
       { fin: 'khor', role: 'stem', gloss: 'eat' },
-      { fin: 'i', role: 'ending', gloss: 'you' },
+      { fin: 'ī', role: 'ending', gloss: 'you' },
     ],
     sources: { harfBezan: 'l02-10' },
   },
@@ -166,7 +171,7 @@ export const RECONCILED_ENTRIES = [
     parts: [
       { fin: 'bo', role: 'prefix', gloss: "'to' (subjunctive)" },
       { fin: 'khor', role: 'stem', gloss: 'eat' },
-      { fin: 'e', role: 'ending', gloss: 'he/she' },
+      { fin: 'eh', role: 'ending', gloss: 'he/she' },
     ],
     sources: { harfBezan: 'l02-23' },
   },
@@ -194,7 +199,7 @@ export const RECONCILED_ENTRIES = [
     parts: [
       { fin: 'bo', role: 'prefix', gloss: "'to' (subjunctive)" },
       { fin: 'khor', role: 'stem', gloss: 'eat' },
-      { fin: 'im', role: 'ending', gloss: 'we' },
+      { fin: 'īm', role: 'ending', gloss: 'we' },
     ],
     sources: { harfBezan: 'l02-32' },
   },
@@ -241,7 +246,7 @@ export const RECONCILED_ENTRIES = [
     gloss: "I eat / I'm eating",
     reviewed: false,
     parts: [
-      { fin: 'mi', role: 'prefix', gloss: 'present (replaces be-)' },
+      { fin: 'mī', role: 'prefix', gloss: 'present (replaces be-)' },
       { fin: 'khor', role: 'stem', gloss: 'eat' },
       { fin: 'am', role: 'ending', gloss: 'I' },
     ],
@@ -270,7 +275,7 @@ export const RECONCILED_ENTRIES = [
     reviewed: false,
     parts: [
       { fin: 'ne', role: 'neg', gloss: 'not' },
-      { fin: 'mi', role: 'prefix', gloss: 'present (replaces be-)' },
+      { fin: 'mī', role: 'prefix', gloss: 'present (replaces be-)' },
       { fin: 'khor', role: 'stem', gloss: 'eat' },
       { fin: 'am', role: 'ending', gloss: 'I' },
     ],
@@ -393,7 +398,7 @@ export const RECONCILED_ENTRIES = [
     gloss: 'I came',
     reviewed: false,
     parts: [
-      { fin: 'omad', role: 'stem', gloss: 'came (past stem)' },
+      { fin: 'ūmad', role: 'stem', gloss: 'came (past stem)' },
       { fin: 'am', role: 'ending', gloss: 'I' },
     ],
     sources: { harfBezan: 'l04-18' },
@@ -407,10 +412,61 @@ export const RECONCILED_ENTRIES = [
     gloss: 'came (past stem) + we',
     reviewed: false,
     parts: [
-      { fin: 'omad', role: 'stem', gloss: 'came (past stem)' },
-      { fin: 'im', role: 'ending', gloss: 'we' },
+      { fin: 'ūmad', role: 'stem', gloss: 'came (past stem)' },
+      { fin: 'īm', role: 'ending', gloss: 'we' },
     ],
     sources: { harfBezan: 'l04-27' },
     flag: "long و kept by hand - harf-bezan's omadim uses 'o' for the long vowel",
   },
+  // --- long vowels toMacron can't place from finglish-subs' ASCII (2026-12-24) ---
+  { persian: 'آقای', canonical: 'āghāye', register: 'formal', pos: 'other', gloss: 'Mr.', reviewed: false, flag: PINNED },
+  { persian: 'برای', canonical: 'barāye', register: 'formal', pos: 'other', gloss: 'for', reviewed: false, flag: PINNED },
+  { persian: 'پایین', canonical: 'pāyīn', register: 'formal', pos: 'other', gloss: 'down/below', reviewed: false, flag: PINNED },
+  { persian: 'توی', canonical: 'tūye', register: 'formal', pos: 'other', gloss: 'inside', reviewed: false, flag: PINNED },
+  { persian: 'روی', canonical: 'rūye', register: 'formal', pos: 'other', gloss: 'on/face', reviewed: false, flag: PINNED },
+  { persian: 'واقعا', canonical: "vāghe'an", register: 'formal', pos: 'other', gloss: 'really', reviewed: false, flag: PINNED },
+  { persian: 'حتی', canonical: 'hattā', register: 'formal', pos: 'other', gloss: 'even', reviewed: false, flag: PINNED },
+  { persian: 'سوال', canonical: "so'āl", register: 'formal', pos: 'other', gloss: 'question', reviewed: false, flag: PINNED },
+  { persian: 'خیلی', canonical: 'kheylī', register: 'formal', pos: 'other', gloss: 'very/a lot', reviewed: false, flag: PINNED },
+  { persian: 'اولین', canonical: 'avvalīn', register: 'formal', pos: 'other', gloss: 'first', reviewed: false, flag: PINNED },
+  // --- needed by harf-bezan lessons 8 to 11, which only show them inside longer words ---
+  {
+    persian: 'می‌بینم',
+    canonical: 'mībīnam',
+    register: 'colloquial',
+    pos: 'verb',
+    gloss: 'I see',
+    reviewed: false,
+    parts: [
+      { fin: 'mī', role: 'prefix', gloss: 'ongoing / present' },
+      { fin: 'bīn', role: 'stem', gloss: 'see' },
+      { fin: 'am', role: 'ending', gloss: 'I' },
+    ],
+  },
+  { persian: 'یه', canonical: 'yeh', register: 'colloquial', pos: 'other', gloss: 'a / one', reviewed: false },
+  {
+    persian: 'نخریدم',
+    canonical: 'nakharīdam',
+    register: 'formal',
+    pos: 'verb',
+    gloss: "I didn't buy",
+    reviewed: false,
+    parts: [
+      { fin: 'na', role: 'neg', gloss: 'not' },
+      { fin: 'kharīd', role: 'stem', gloss: 'bought' },
+      { fin: 'am', role: 'ending', gloss: 'I' },
+    ],
+  },
+  { persian: 'مال', canonical: 'māl', register: 'formal', pos: 'noun', gloss: 'belonging to', reviewed: false },
+  // --- the source repos had the vowel or the doubled letter wrong ---
+  { persian: 'البته', canonical: 'albatteh', register: 'formal', pos: 'other', gloss: 'of course', reviewed: false },
+  { persian: 'ژله', canonical: 'zheleh', register: 'formal', pos: 'noun', gloss: 'jelly', reviewed: false, sources: { noghteh: 112 } },
+  { persian: 'قصه', canonical: 'ghesseh', register: 'formal', pos: 'noun', gloss: 'story', reviewed: false, sources: { noghteh: 251 } },
+  { persian: 'کی', canonical: 'kī', register: 'formal', pos: 'pronoun', gloss: 'who', reviewed: false },
+  { persian: 'کی', canonical: 'key', register: 'colloquial', pos: 'other', gloss: 'when', reviewed: false, sources: { harfBezan: 'l05-24' } },
+  { persian: 'گوجه', canonical: 'gojeh', register: 'formal', pos: 'noun', gloss: 'tomato', reviewed: false, sources: { noghteh: 103 } },
+  { persian: 'متشکرم', canonical: 'moteshakkeram', register: 'formal', pos: 'other', gloss: 'thank you', reviewed: false },
+  { persian: 'مچ', canonical: 'moch', register: 'formal', pos: 'noun', gloss: 'wrist', reviewed: false, sources: { noghteh: 240 } },
+  { persian: 'موز', canonical: 'moz', register: 'formal', pos: 'noun', gloss: 'banana', reviewed: false, sources: { noghteh: 123 } },
+  { persian: 'یعنی', canonical: "ya'nī", register: 'formal', pos: 'other', gloss: 'meaning/I mean', reviewed: false },
 ];

@@ -82,6 +82,20 @@ describe('seed.json', () => {
     expect(lookup('اومدیم').map((e) => e.canonical)).toEqual(['ūmadīm']);
   });
 
+  it('marks every long ā', () => {
+    const readAsAn = ['لطفا', 'حتما', 'مثلا', 'واقعا']; // final ا is "an" here
+    const missing = seed.filter((e) => {
+      if (readAsAn.includes(e.persian)) return false;
+      const written = [...e.persian].filter((ch, i) => ch === 'آ' || (ch === 'ا' && i > 0)).length;
+      return (e.canonical.match(/ā/g) ?? []).length < written;
+    });
+    expect(missing.map((e) => `${e.persian} ${e.canonical}`)).toEqual([]);
+  });
+
+  it('never stores an ASCII long vowel', () => {
+    expect(seed.filter((e) => /oo|ee|aa/.test(e.canonical)).map((e) => e.canonical)).toEqual([]);
+  });
+
   it('every noghteh-sourced entry aligned cleanly (no fallback canonical)', () => {
     const noghtehOnly = seed.filter((e) => e.sources?.noghteh !== undefined && !RECONCILED_ENTRIES.some((r) => r.persian === e.persian));
     // Every one of these came straight from noghteh's own macron spelling

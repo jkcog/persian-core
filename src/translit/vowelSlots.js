@@ -39,15 +39,11 @@ const long = (...latin) => latin.map((l) => ({ latin: l, kind: 'long' }));
 // kind: consonant | long (written long vowel) | silent | carrier (word-initial
 // seat for a short vowel, matched separately in `optionsFor`).
 const SOUNDS = {
-  // NB: ا's long sound is deliberately *not* extended to plain 'a' the way
-  // و/ه are to 'o'/'e' below - ا already matches plain 'a' word-initially as
-  // a short-vowel carrier (اسب "asb"), and extending its long option too
-  // would make every such word ambiguous between "short a" and "long ā"
-  // with no way to tell them apart. The handful of words this leaves
-  // unaligned (خواست-family, آمد-family - و silent before a long ا spelled
-  // plain "a") fail honestly instead, and get flagged in seed.notes.md.
+  // آ is always long, so a plain 'a' for it is just a missing macron. ا is
+  // the same everywhere except at the start of a word, where it can seat a
+  // short vowel (اسب "asb") - see LONG_A in optionsFor.
   ا: long('ā'),
-  آ: long('ā'),
+  آ: long('ā', 'aa', 'a'),
   ب: consonant('b'),
   پ: consonant('p'),
   ت: consonant('t'),
@@ -106,8 +102,11 @@ export const KNOWN_LETTERS = new Set(Object.keys(SOUNDS));
 // Not used for alignment, which considers every sound in SOUNDS.
 export const primaryLatinSound = (ch) => SOUNDS[ch][0].latin;
 
-const optionsFor = (ch, index, next) => {
-  const sounds = SOUNDS[ch];
+// extension: finglish-subs wrote the long ا as a plain 'a' (khaneh, darad).
+const LONG_A = long('ā', 'aa', 'a');
+
+const optionsFor = (ch, atStart, next) => {
+  const sounds = ch === 'ا' && !atStart ? LONG_A : SOUNDS[ch];
   if (!sounds) throw new Error(`No sounds defined for "${ch}"`);
   const out = [];
   for (const s of sounds) {
@@ -118,7 +117,7 @@ const optionsFor = (ch, index, next) => {
     }
   }
   // At the start of a word, ا and ع only seat a short vowel (اسب = "Asb").
-  if (index === 0 && (ch === 'ا' || ch === 'ع')) {
+  if (atStart && (ch === 'ا' || ch === 'ع')) {
     for (const v of SHORT_VOWELS) out.push({ latin: v, kind: 'carrier', vowel: v });
     // ایران "Īrān": the ا is just the seat for the long ī written by ی.
     if (ch === 'ا' && next === 'ی') out.push({ latin: '', kind: 'silent' });
@@ -133,18 +132,18 @@ const optionsFor = (ch, index, next) => {
 const normalise = (s) => s.toLowerCase().replace(/[’‘]/g, "'");
 
 // Every way of aligning `latin` to `chars`, as { letters, slots }.
-const alignAll = (chars, latin) => {
+const alignAll = (chars, latin, starts) => {
   const walk = (i, j) => {
     if (i === chars.length) return j === latin.length ? [{ letters: [], slots: [] }] : [];
     const results = [];
     // Either no vowel before this letter, or one unwritten short vowel,
     // which belongs to the previous letter.
-    const starts = [{ j, slot: null }];
+    const tries = [{ j, slot: null }];
     if (i > 0 && SHORT_VOWELS.includes(latin[j])) {
-      starts.push({ j: j + 1, slot: { on: i - 1, vowel: latin[j] } });
+      tries.push({ j: j + 1, slot: { on: i - 1, vowel: latin[j] } });
     }
-    for (const start of starts) {
-      for (const opt of optionsFor(chars[i], i, chars[i + 1])) {
+    for (const start of tries) {
+      for (const opt of optionsFor(chars[i], starts.has(i), chars[i + 1])) {
         if (!latin.startsWith(opt.latin, start.j)) continue;
         for (const rest of walk(i + 1, start.j + opt.latin.length)) {
           const letter = { kind: opt.kind, latin: opt.latin };
@@ -171,10 +170,12 @@ const alignAll = (chars, latin) => {
  *  - letters: what each letter sounds like in this word
  *  - ambiguous: true when several equally simple alignments exist
  * ok is false when nothing matches.
+ * `starts` holds the positions where a new part of the word begins, as in
+ * بزرگ‌اند, whose ا seats the short vowel of -and.
  */
-export const alignVowels = (persian, transliteration) => {
+export const alignVowels = (persian, transliteration, starts = new Set([0])) => {
   const chars = [...persian];
-  const alignments = alignAll(chars, normalise(transliteration));
+  const alignments = alignAll(chars, normalise(transliteration), starts);
   if (alignments.length === 0) return { ok: false, slots: [], letters: [], ambiguous: false };
   const fewest = Math.min(...alignments.map((a) => a.slots.length));
   const best = alignments.filter((a) => a.slots.length === fewest);

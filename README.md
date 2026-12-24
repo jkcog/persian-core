@@ -5,6 +5,9 @@ and `finglish-subs`. See `docs/SPEC.md` for the romanisation scheme and
 lexicon schema this package implements, and `docs/RECONCILIATION.md` for how
 the sibling repos' spelling disagreements were resolved.
 
+Every app in the suite shows the canonical romanisation from here: ā, ī and ū
+for long vowels. To change how a word is spelled, change it here first.
+
 ## Install / build
 
 ```
@@ -37,7 +40,7 @@ validateEntry({ persian: 'کتاب', canonical: 'ketāb', register: 'formal', po
   can't align confidently it returns `{ ok: false }` or `ambiguous: true`
   rather than a guess.
 - `lookup(persian, { pos, register })` and `all()` read the seed lexicon
-  (`src/lexicon/seed.json`, 617 entries). Entries are `reviewed: false` unless the author confirmed them;
+  (`src/lexicon/seed.json`, 619 entries). Entries are `reviewed: false` unless the author confirmed them;
   `src/lexicon/seed.notes.md` lists which ones are a guess and why.
 
 ## Regenerating the seed lexicon
@@ -52,3 +55,17 @@ are hardcoded in `scripts/reconciled-entries.mjs` rather than re-derived -
 keep the two in sync by hand (`src/lexicon/seed.test.js` checks they agree).
 `scripts/audit-translit.mjs` is the original cross-repo audit that found
 them, kept for re-auditing after any sibling repo's vocabulary changes.
+
+## Speaking the words
+
+`voice/speak.py` turns a canonical spelling into speech. Ordinary
+text-to-speech reads Persian script and has to guess the short vowels. This
+passes the exact sounds instead, so what learners hear is what they read:
+
+    python voice/speak.py --get
+    python voice/speak.py "mīkhām beram" out.mp3
+
+The voice is Piper's `fa_IR-ganji_adabi`. Its own recordings are CC0, but it was
+trained on from Piper's English `lessac` voice, whose recordings are
+[licensed for research only](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html).
+Check that before selling anything made with it.

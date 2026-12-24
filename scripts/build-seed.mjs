@@ -16,6 +16,7 @@ import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { toMacron } from '../src/translit/macron.js';
 import { validateEntry } from '../src/lexicon/schema.js';
+import { BOTH_REGISTERS, GLOSSES } from './overrides.mjs';
 import { RECONCILED_KEYS, RECONCILED_ENTRIES } from './reconciled-entries.mjs';
 import { KNOWN_LETTERS } from '../src/translit/vowelSlots.js';
 
@@ -47,6 +48,10 @@ for (const [id, , translation, fin, fa] of JSON.parse(readFileSync(need(join(roo
   noghtehByKey.set(normFa(fa), { fa: fa.normalize('NFC'), fin, translation, id });
 }
 
+// Words with a joining sound or it/you/his on the end (ketābo, bebīnamesh,
+// dūstet) aren't listed: the word underneath is.
+const hasExtra = (w) => (w.parts ?? []).some((p) => p.role === 'link' || p.fin === 'esh' || p.fin === 'et');
+
 const harfByKey = new Map(); // first occurrence only: fa, fin, parts, stepId
 const harfGloss = new Map(); // best-effort single-word-step English gloss
 const hbIndex = JSON.parse(readFileSync(need(join(root, 'harf-bezan/lessons/index.json')), 'utf8'));
@@ -54,15 +59,16 @@ for (const lessonId of hbIndex) {
   const lesson = JSON.parse(readFileSync(join(root, `harf-bezan/lessons/${lessonId}.json`), 'utf8'));
   for (const step of lesson.steps) {
     for (const item of [step, ...(step.items ?? [])]) {
-      const words = item.words ?? [];
+      const words = (item.words ?? []).filter((w) => !hasExtra(w));
       // Prefer a "teach" step's plain statement ("I wanted") over a
       // "prompt" step's question phrasing ("How do you say: I wanted?") -
       // first occurrence in lesson order wins, and teach always precedes
       // the prompt that drills the same word.
-      if (words.length === 1 && item.en && isPersianWord(words[0].fa)) {
+      if (words.length === 1 && item.words.length === 1 && item.en && isPersianWord(words[0].fa)) {
         const key = normFa(words[0].fa);
         if (!harfGloss.has(key)) {
-          harfGloss.set(key, item.en.replace(/^how do you say:\s*/i, '').replace(/\?$/, ''));
+          harfGloss.set(key, item.en.replace(/^how do you say:\s*/i, '')
+            .replace(/\?+$/, '').replace(/’/g, "'"));
         }
       }
       for (const w of words) {
@@ -120,9 +126,10 @@ for (const key of allKeys) {
   const pos = isVerbShape || looksInfinitive ? 'verb' : primary === 'noghteh' ? 'noun' : 'other';
 
   const isColloq = /\(colloq\.\)/.test(f?.gloss ?? '');
-  const register = primary === 'harf-bezan' ? 'colloquial' : primary === 'noghteh' || !isColloq ? 'formal' : 'colloquial';
+  const register = BOTH_REGISTERS.has(canonicalFinal) ? 'formal' : primary === 'harf-bezan' ? 'colloquial' : primary === 'noghteh' || !isColloq ? 'formal' : 'colloquial';
 
   let gloss = (n?.translation && glossCase(n.translation)) ?? f?.gloss ?? harfGloss.get(key);
+  gloss = GLOSSES[canonicalFinal] ?? gloss;
   const glossSourced = Boolean(gloss);
   if (!gloss) gloss = h?.parts?.length ? h.parts.map((p) => p.gloss).join(' + ') : src.fin;
   gloss = gloss.replace(/_/g, ' ').replace(/\s*\(colloq\.\)\s*$/, '');

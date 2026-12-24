@@ -68,10 +68,17 @@ describe('toMacron', () => {
     expect(toMacron('اومدم', 'oomadam')).toEqual({ ok: true, canonical: 'ūmadam', ambiguous: false });
   });
 
-  // Three of the fifteen can't be aligned at all - each for a different
+  // Two of the fifteen can't be aligned at all - each for a different
   // honest reason - and that's exactly why they needed a hand decision:
-  it('cannot recover a vowel غذا "gheza" never wrote down (needs the ا to be long)', () => {
-    expect(toMacron('غذا', 'gheza').ok).toBe(false);
+  it('marks a plain "a" long on آ, and on ا after the first letter', () => {
+    expect(toMacron('آمدن', 'amadan').canonical).toBe('āmadan');
+    expect(toMacron('دارند', 'darand').canonical).toBe('dārand');
+    expect(toMacron('خواهر', 'khahar').canonical).toBe('khāhar');
+    expect(toMacron('اسب', 'asb').canonical).toBe('asb'); // first letter: only seats a short vowel
+  });
+
+  it('keeps a wrong vowel choice (غذا "gheza" should be ghazā)', () => {
+    expect(toMacron('غذا', 'gheza')).toEqual({ ok: true, canonical: 'ghezā', ambiguous: false });
   });
 
   it('cannot place a trailing short vowel with no letter after it (و "va")', () => {
@@ -90,5 +97,16 @@ describe('toMacron', () => {
     const { ok, canonical } = toMacron('می‌خواستم', 'mikhāstam');
     expect(ok).toBe(true);
     expect(canonical).toBe('mīkhāstam');
+  });
+});
+
+describe('endings after a joiner', () => {
+  it.each([
+    ['بزرگ\u200cاند', 'bozorgand', 'bozorgand'],
+    ['خانه\u200cام', 'khaneam', 'khāneham'],
+    ['کتاب\u200cها', 'ketabha', 'ketābhā'],
+    ['می\u200cآید', 'miayad', 'mīāyad'],
+  ])('reads the short vowel of %s', (persian, typed, expected) => {
+    expect(toMacron(persian, typed).canonical).toBe(expected);
   });
 });
