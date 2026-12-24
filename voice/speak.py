@@ -9,7 +9,9 @@ where every vowel is written, and passes the exact sounds to the voice.
     python voice/speak.py "mīkhām beram" out.mp3
     python voice/speak.py --list clips.json out/      # [{"id": "l07-01", "say": "khūbeh"}]
 
-The voice is Piper's fa_IR-ganji_adabi, trained on CC0 recordings. ffmpeg does
+The voice is Piper's fa_IR-ganji_adabi. Its own recordings are CC0, but it was
+trained on from Piper's English "lessac" voice, whose recordings are licensed
+for research only. Check that before selling anything made with it. ffmpeg does
 the mp3s.
 """
 import json
@@ -77,6 +79,11 @@ def sounds(word, verb=None):
     return out + ('ː' if silent else '')
 
 
+def pace(text):
+    """One word on its own is over too quickly to catch, so it's said slower."""
+    return 1.4 if len(text.split()) == 1 else 1.15
+
+
 def sentence(text, verbs=()):
     out = []
     for token in text.split():
@@ -97,7 +104,7 @@ class Voice:
         onnxruntime.set_seed(0)
         self.model = onnxruntime.InferenceSession(model)
 
-    def __call__(self, spoken, slow=1.12, variety=0.5, rhythm=0.6):
+    def __call__(self, spoken, slow=1.15, variety=0.4, rhythm=0.5):
         import numpy as np
         ids = [1, 0]
         for ch in spoken:
@@ -142,11 +149,11 @@ def main():
         for clip in clips:
             path = os.path.join(args[2], f"{clip['id']}.mp3")
             if not os.path.exists(path):
-                save(voice(sentence(clip['say'], clip.get('verbs', ()))), path)
+                save(voice(sentence(clip['say'], clip.get('verbs', ())), slow=pace(clip['say'])), path)
                 print(clip['id'], clip['say'])
         return None
     if len(args) == 2:
-        return save(Voice()(sentence(args[0])), args[1])
+        return save(Voice()(sentence(args[0]), slow=pace(args[0])), args[1])
     sys.exit(__doc__)
 
 

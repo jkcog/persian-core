@@ -65,5 +65,7 @@ passes the exact sounds instead, so what learners hear is what they read:
     python voice/speak.py --get
     python voice/speak.py "mīkhām beram" out.mp3
 
-The voice is Piper's `fa_IR-ganji_adabi`. Its recordings are CC0, and it was
-trained on from Piper's English `lessac` voice.
+The voice is Piper's `fa_IR-ganji_adabi`. Its own recordings are CC0, but it was
+trained on from Piper's English `lessac` voice, whose recordings are
+[licensed for research only](https://www.cstr.ed.ac.uk/projects/blizzard/2013/lessac_blizzard2013/license.html).
+Check that before selling anything made with it.
