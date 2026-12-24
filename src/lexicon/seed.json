@@ -5990,6 +5990,14 @@
     }
   },
   {
+    "persian": "مال",
+    "canonical": "māl",
+    "register": "formal",
+    "pos": "noun",
+    "gloss": "belonging to",
+    "reviewed": false
+  },
+  {
     "persian": "مامان",
     "canonical": "māmān",
     "register": "formal",
@@ -7303,6 +7311,31 @@
     "sources": {
       "harfBezan": "l12-04"
     }
+  },
+  {
+    "persian": "نخریدم",
+    "canonical": "nakharīdam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I didn't buy",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "kharīd",
+        "role": "stem",
+        "gloss": "bought"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ]
   },
   {
     "persian": "نخوردم",

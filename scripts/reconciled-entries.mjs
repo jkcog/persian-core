@@ -15,7 +15,7 @@ export const RECONCILED_KEYS = [
   'کندن',
   'تو', 'برو', 'اومدم', 'اومدیم',
   'آقای', 'برای', 'پایین', 'توی', 'روی', 'واقعا', 'حتی', 'سوال', 'خیلی', 'اولین',
-  'می‌بینم', 'یه',
+  'می‌بینم', 'یه', 'نخریدم', 'مال',
 ];
 
 const PINNED = "long vowels written by hand - toMacron can't place them from the ASCII spelling";
@@ -428,7 +428,7 @@ export const RECONCILED_ENTRIES = [
   { persian: 'سوال', canonical: "so'āl", register: 'formal', pos: 'other', gloss: 'question', reviewed: false, flag: PINNED },
   { persian: 'خیلی', canonical: 'kheylī', register: 'formal', pos: 'other', gloss: 'very/a lot', reviewed: false, flag: PINNED },
   { persian: 'اولین', canonical: 'avvalīn', register: 'formal', pos: 'other', gloss: 'first', reviewed: false, flag: PINNED },
-  // --- needed by harf-bezan lessons 8 and 9, which only show them inside longer words ---
+  // --- needed by harf-bezan lessons 8 to 11, which only show them inside longer words ---
   {
     persian: 'می‌بینم',
     canonical: 'mībīnam',
@@ -443,4 +443,18 @@ export const RECONCILED_ENTRIES = [
     ],
   },
   { persian: 'یه', canonical: 'yeh', register: 'colloquial', pos: 'other', gloss: 'a / one', reviewed: false },
+  {
+    persian: 'نخریدم',
+    canonical: 'nakharīdam',
+    register: 'formal',
+    pos: 'verb',
+    gloss: "I didn't buy",
+    reviewed: false,
+    parts: [
+      { fin: 'na', role: 'neg', gloss: 'not' },
+      { fin: 'kharīd', role: 'stem', gloss: 'bought' },
+      { fin: 'am', role: 'ending', gloss: 'I' },
+    ],
+  },
+  { persian: 'مال', canonical: 'māl', register: 'formal', pos: 'noun', gloss: 'belonging to', reviewed: false },
 ];
