@@ -35,8 +35,6 @@ VOWELS = 'āīūaeio'
 FIRST = {'bāyad', 'nabāyad', 'valī', 'āreh', 'baleh', 'ageh', 'agar', 'lotfan', 'hattā', 'kheylī', 'cherā', 'yanī',
          "ya'nī", 'shāyad', 'chon', 'amā', 'ammā', 'balkeh', 'mersī', 'hamīsheh', 'hanūz', 'albatteh', 'khayr'}
 PREFIXED = re.compile(r'^(ne|mī|miy|be|bo|bi|na)(?=.)')
-# Endings that never take the stress: who, my/your, and "is".
-LIGHT = re.compile(r'(-?(am|et|at|esh|ash|emūn|etūn|eshūn|and|an|īm|īn|īd|eh|ast|o|ro|rā))$')
 
 
 def split(word):
@@ -52,35 +50,31 @@ def split(word):
     return out
 
 
-def stressed(word, vowels, verb, light):
-    """Which vowel is stressed, counting from 0."""
-    if len(vowels) < 2 or word in FIRST:
-        return 0
-    if verb and PREFIXED.match(word):
-        return 0
-    return len(vowels) - 2 if light else len(vowels) - 1
-
-
-def sounds(word, verb=None, light=None):
+def sounds(word, verb=None):
     """The voice's sounds for one word, for example mīkhām -> mˈixɑm.
 
-    Put a hyphen before an ending that isn't stressed: khūb-eh, dūst-am.
+    A hyphen marks the start of an ending that isn't stressed: khūb-eh,
+    dūst-am, khūneh-ye.
     """
-    word = word.lower()
-    if light is None:
-        light = '-' in word
-    word = word.replace('-', '')
+    word = word.lower().replace('eh-', 'e-')
+    stem = word.split('-')[0]
+    whole = word.replace('-', '')
     if verb is None:
-        verb = bool(re.match(r'^(nemī|nemiy|mī|miy)', word))
-    parts = split(word)
-    if word.endswith('eh'):
-        parts = parts[:-1]
+        verb = bool(re.match(r'^(nemī|nemiy|mī|miy)', whole))
+    silent = whole.endswith('eh')  # the h is only spelling
+    parts = split(whole[:-1] if silent else whole)
     vowels = [i for i, (s, _) in enumerate(parts) if s in VOWELS]
-    at = vowels[stressed(word, vowels, verb, light)] if vowels else None
+    in_stem = [i for i, (s, _) in enumerate(split(stem)) if s in VOWELS]
+    if not vowels:
+        at = None
+    elif whole in FIRST or (verb and PREFIXED.match(whole)):
+        at = vowels[0]
+    else:
+        at = (in_stem or vowels)[-1]
     out = ''
     for i, (_, sound) in enumerate(parts):
         out += ('ˈ' if i == at else '') + sound
-    return out + ('ː' if word.endswith('eh') else '')
+    return out + ('ː' if silent else '')
 
 
 def sentence(text, verbs=()):

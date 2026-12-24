@@ -37,9 +37,17 @@ export const toMacron = (persian, transliteration) => {
   // ZWNJ is a rendering joiner, never a sound - strip it before aligning,
   // same as lookup keys do (persian-core/CLAUDE.md), but here even for the
   // stored spelling: canonical romanisation has nothing to represent it with.
-  const clean = persian.normalize('NFC').replace(/‌/g, '');
+  // It does mark where an ending starts: the ا of بزرگ‌اند only seats a vowel.
+  const parts = persian.normalize('NFC').split('\u200c');
+  const clean = parts.join('');
+  const starts = new Set([0]);
+  let at = 0;
+  for (const part of parts) {
+    starts.add(at);
+    at += [...part].length;
+  }
   const chars = [...clean];
-  const aligned = alignVowels(clean, transliteration);
+  const aligned = alignVowels(clean, transliteration, starts);
   if (!aligned.ok) return { ok: false, canonical: null, ambiguous: false };
 
   let canonical = '';

@@ -99,3 +99,14 @@ describe('toMacron', () => {
     expect(canonical).toBe('mīkhāstam');
   });
 });
+
+describe('endings after a joiner', () => {
+  it.each([
+    ['بزرگ\u200cاند', 'bozorgand', 'bozorgand'],
+    ['خانه\u200cام', 'khaneam', 'khāneham'],
+    ['کتاب\u200cها', 'ketabha', 'ketābhā'],
+    ['می\u200cآید', 'miayad', 'mīāyad'],
+  ])('reads the short vowel of %s', (persian, typed, expected) => {
+    expect(toMacron(persian, typed).canonical).toBe(expected);
+  });
+});
