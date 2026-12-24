@@ -24,6 +24,11 @@ consonant digraphs (خ غ/ق ش ژ چ). Short vowels (a, e, o) are written plain
 with no diacritic, exactly where `vowelSlots.js` locates an unwritten short
 vowel slot.
 
+**Every app shows this form to learners** (decided 2026-12-24): noghteh,
+harf-bezan, dastur, benevis, loghat, finglish-subs and the hub. There is no
+second display scheme. The ASCII form below is for matching what someone
+types on an ordinary keyboard, never for display.
+
 ### ASCII derivation (deterministic, one-way from canonical)
 
 | canonical | ASCII | notes |

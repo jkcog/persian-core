@@ -132,3 +132,14 @@ is a long و), so they are pinned in `reconciled-entries.mjs`.
 
 تو is also a homograph: "you" is `to` and "in/inside" is `tū`. Both now have
 entries, split by part of speech. The author confirmed `to` and `boro`.
+
+**Missing long ā (2026-12-24)**: words that came only from finglish-subs were
+stored as it wrote them, with a plain `a` for every long ā (`amadan`,
+`darand`). `toMacron` now reads `a` as long on آ, and on ا anywhere but the
+first letter, which marks 84 of them. Ten more (برای, پایین, خیلی and so on)
+are written out in `reconciled-entries.mjs`. لطفا, حتما and مثلا keep their
+short a: the final ا there is read "an".
+
+**harf-bezan now uses these spellings (2026-12-24)**: its lessons were
+converted with `toMacron`, so the `parts` stored here changed to match
+(`mī` + `khā` + `m`). میای and می‌ره are new entries from those lessons.

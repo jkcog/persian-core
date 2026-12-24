@@ -39,15 +39,11 @@ const long = (...latin) => latin.map((l) => ({ latin: l, kind: 'long' }));
 // kind: consonant | long (written long vowel) | silent | carrier (word-initial
 // seat for a short vowel, matched separately in `optionsFor`).
 const SOUNDS = {
-  // NB: ا's long sound is deliberately *not* extended to plain 'a' the way
-  // و/ه are to 'o'/'e' below - ا already matches plain 'a' word-initially as
-  // a short-vowel carrier (اسب "asb"), and extending its long option too
-  // would make every such word ambiguous between "short a" and "long ā"
-  // with no way to tell them apart. The handful of words this leaves
-  // unaligned (خواست-family, آمد-family - و silent before a long ا spelled
-  // plain "a") fail honestly instead, and get flagged in seed.notes.md.
+  // آ is always long, so a plain 'a' for it is just a missing macron. ا is
+  // the same everywhere except at the start of a word, where it can seat a
+  // short vowel (اسب "asb") - see LONG_A in optionsFor.
   ا: long('ā'),
-  آ: long('ā'),
+  آ: long('ā', 'aa', 'a'),
   ب: consonant('b'),
   پ: consonant('p'),
   ت: consonant('t'),
@@ -106,8 +102,11 @@ export const KNOWN_LETTERS = new Set(Object.keys(SOUNDS));
 // Not used for alignment, which considers every sound in SOUNDS.
 export const primaryLatinSound = (ch) => SOUNDS[ch][0].latin;
 
+// extension: finglish-subs wrote the long ا as a plain 'a' (khaneh, darad).
+const LONG_A = long('ā', 'aa', 'a');
+
 const optionsFor = (ch, index, next) => {
-  const sounds = SOUNDS[ch];
+  const sounds = ch === 'ا' && index > 0 ? LONG_A : SOUNDS[ch];
   if (!sounds) throw new Error(`No sounds defined for "${ch}"`);
   const out = [];
   for (const s of sounds) {

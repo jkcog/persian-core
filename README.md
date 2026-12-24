@@ -5,6 +5,9 @@ and `finglish-subs`. See `docs/SPEC.md` for the romanisation scheme and
 lexicon schema this package implements, and `docs/RECONCILIATION.md` for how
 the sibling repos' spelling disagreements were resolved.
 
+Every app in the suite shows the canonical romanisation from here: ā, ī and ū
+for long vowels. To change how a word is spelled, change it here first.
+
 ## Install / build
 
 ```
@@ -37,7 +40,7 @@ validateEntry({ persian: 'کتاب', canonical: 'ketāb', register: 'formal', po
   can't align confidently it returns `{ ok: false }` or `ambiguous: true`
   rather than a guess.
 - `lookup(persian, { pos, register })` and `all()` read the seed lexicon
-  (`src/lexicon/seed.json`, 617 entries). Entries are `reviewed: false` unless the author confirmed them;
+  (`src/lexicon/seed.json`, 619 entries). Entries are `reviewed: false` unless the author confirmed them;
   `src/lexicon/seed.notes.md` lists which ones are a guess and why.
 
 ## Regenerating the seed lexicon
