@@ -55,3 +55,15 @@ are hardcoded in `scripts/reconciled-entries.mjs` rather than re-derived -
 keep the two in sync by hand (`src/lexicon/seed.test.js` checks they agree).
 `scripts/audit-translit.mjs` is the original cross-repo audit that found
 them, kept for re-auditing after any sibling repo's vocabulary changes.
+
+## Speaking the words
+
+`voice/speak.py` turns a canonical spelling into speech. Ordinary
+text-to-speech reads Persian script and has to guess the short vowels. This
+passes the exact sounds instead, so what learners hear is what they read:
+
+    python voice/speak.py --get
+    python voice/speak.py "mīkhām beram" out.mp3
+
+The voice is Piper's `fa_IR-ganji_adabi`. Its recordings are CC0, and it was
+trained on from Piper's English `lessac` voice.

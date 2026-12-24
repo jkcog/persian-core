@@ -249,7 +249,10 @@
     "register": "colloquial",
     "pos": "other",
     "gloss": "if",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l12-01"
+    }
   },
   {
     "persian": "الان",
@@ -359,7 +362,10 @@
     "register": "formal",
     "pos": "other",
     "gloss": "English",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-06"
+    }
   },
   {
     "persian": "انگور",
@@ -539,7 +545,10 @@
     "register": "formal",
     "pos": "other",
     "gloss": "this",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l07-19"
+    }
   },
   {
     "persian": "اینجا",
@@ -550,6 +559,29 @@
     "reviewed": false,
     "sources": {
       "harfBezan": "l01-15"
+    }
+  },
+  {
+    "persian": "اینجاست",
+    "canonical": "īnjāst",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "is here",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "īnjā",
+        "role": "stem",
+        "gloss": "here"
+      },
+      {
+        "fin": "st",
+        "role": "ending",
+        "gloss": "is"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l11-06"
     }
   },
   {
@@ -574,7 +606,10 @@
     "register": "formal",
     "pos": "other",
     "gloss": "with",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-19"
+    }
   },
   {
     "persian": "بابا",
@@ -771,9 +806,57 @@
     "persian": "ببینم",
     "canonical": "bebīnam",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "(that) I see",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "bīn",
+        "role": "stem",
+        "gloss": "see"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-07"
+    }
+  },
+  {
+    "persian": "بتونم",
+    "canonical": "betūnam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "(that) I can",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "tūn",
+        "role": "stem",
+        "gloss": "can"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-03"
+    }
   },
   {
     "persian": "بچه",
@@ -784,6 +867,62 @@
     "reviewed": false,
     "sources": {
       "noghteh": 66
+    }
+  },
+  {
+    "persian": "بخرم",
+    "canonical": "bekharam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "(that) I buy",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "khar",
+        "role": "stem",
+        "gloss": "buy"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-05"
+    }
+  },
+  {
+    "persian": "بخری",
+    "canonical": "bekharī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "(that) you buy",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "khar",
+        "role": "stem",
+        "gloss": "buy"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-06"
     }
   },
   {
@@ -1248,7 +1387,64 @@
     "gloss": "big",
     "reviewed": false,
     "sources": {
-      "noghteh": 86
+      "noghteh": 86,
+      "harfBezan": "l11-18"
+    }
+  },
+  {
+    "persian": "بزنم",
+    "canonical": "bezanam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "(that) I hit/do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-07"
+    }
+  },
+  {
+    "persian": "بزنی",
+    "canonical": "bezanī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "(that) you hit/do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-09"
     }
   },
   {
@@ -1297,10 +1493,30 @@
   {
     "persian": "بگم",
     "canonical": "begam",
-    "register": "formal",
-    "pos": "other",
+    "register": "colloquial",
+    "pos": "verb",
     "gloss": "(that) I say",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "be",
+        "role": "prefix",
+        "gloss": "'to' (subjunctive)"
+      },
+      {
+        "fin": "g",
+        "role": "stem",
+        "gloss": "say"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-23"
+    }
   },
   {
     "persian": "بگو",
@@ -1397,15 +1613,40 @@
     "register": "formal",
     "pos": "other",
     "gloss": "was",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "būd",
+        "role": "stem",
+        "gloss": "was"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-26"
+    }
   },
   {
     "persian": "بودم",
     "canonical": "būdam",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "I was",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "būd",
+        "role": "stem",
+        "gloss": "was"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-34"
+    }
   },
   {
     "persian": "بودن",
@@ -1461,7 +1702,22 @@
     "register": "formal",
     "pos": "other",
     "gloss": "come!",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "bi",
+        "role": "prefix",
+        "gloss": "order"
+      },
+      {
+        "fin": "yā",
+        "role": "stem",
+        "gloss": "come"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-08"
+    }
   },
   {
     "persian": "بیاد",
@@ -1888,7 +2144,8 @@
     "gloss": "money",
     "reviewed": false,
     "sources": {
-      "noghteh": 50
+      "noghteh": 50,
+      "harfBezan": "l08-16"
     }
   },
   {
@@ -2367,7 +2624,33 @@
     "register": "formal",
     "pos": "other",
     "gloss": "something",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l08-26"
+    }
+  },
+  {
+    "persian": "چیه",
+    "canonical": "chīyeh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "what is it?",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "chī",
+        "role": "stem",
+        "gloss": "what"
+      },
+      {
+        "fin": "yeh",
+        "role": "ending",
+        "gloss": "is it"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-22"
+    }
   },
   {
     "persian": "حاضر",
@@ -2412,7 +2695,8 @@
     "gloss": "letter / Word",
     "reviewed": false,
     "sources": {
-      "noghteh": 234
+      "noghteh": 234,
+      "harfBezan": "l10-01"
     }
   },
   {
@@ -2552,6 +2836,52 @@
     }
   },
   {
+    "persian": "خریدم",
+    "canonical": "kharīdam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I bought",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kharīd",
+        "role": "stem",
+        "gloss": "bought"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-29"
+    }
+  },
+  {
+    "persian": "خریدی",
+    "canonical": "kharīdī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you bought",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kharīd",
+        "role": "stem",
+        "gloss": "bought"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-26"
+    }
+  },
+  {
     "persian": "خط",
     "canonical": "khat",
     "register": "formal",
@@ -2656,24 +2986,78 @@
     "gloss": "good",
     "reviewed": false,
     "sources": {
-      "noghteh": 29
+      "noghteh": 29,
+      "harfBezan": "l07-01"
+    }
+  },
+  {
+    "persian": "خوبم",
+    "canonical": "khūbam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I'm well",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "khūb",
+        "role": "stem",
+        "gloss": "good"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I am"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-31"
     }
   },
   {
     "persian": "خوبه",
     "canonical": "khūbeh",
-    "register": "formal",
-    "pos": "other",
+    "register": "colloquial",
+    "pos": "verb",
     "gloss": "it's good",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "khūb",
+        "role": "stem",
+        "gloss": "good"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "it is"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-02"
+    }
   },
   {
     "persian": "خوبی",
     "canonical": "khūbī",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "you're good/goodness",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "khūb",
+        "role": "stem",
+        "gloss": "good"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you are"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-32"
+    }
   },
   {
     "persian": "خود",
@@ -2747,6 +3131,29 @@
     "reviewed": false
   },
   {
+    "persian": "خوردی",
+    "canonical": "khordī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you ate",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "khord",
+        "role": "stem",
+        "gloss": "ate"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-28"
+    }
+  },
+  {
     "persian": "خورشید",
     "canonical": "khorshīd",
     "register": "formal",
@@ -2771,7 +3178,10 @@
     "register": "colloquial",
     "pos": "other",
     "gloss": "house",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l11-10"
+    }
   },
   {
     "persian": "خیار",
@@ -2859,17 +3269,47 @@
     "persian": "داره",
     "canonical": "dāreh",
     "register": "colloquial",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "has",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "he/she"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-10"
+    }
   },
   {
     "persian": "داری",
     "canonical": "dārī",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "you have",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-05"
+    }
   },
   {
     "persian": "دارید",
@@ -2883,9 +3323,47 @@
     "persian": "داریم",
     "canonical": "dārīm",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "we have",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "īm",
+        "role": "ending",
+        "gloss": "we"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-15"
+    }
+  },
+  {
+    "persian": "داشتم",
+    "canonical": "dāshtam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I had",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dāsht",
+        "role": "stem",
+        "gloss": "had"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-22"
+    }
   },
   {
     "persian": "دانم",
@@ -3086,7 +3564,31 @@
     "gloss": "friend",
     "reviewed": false,
     "sources": {
-      "noghteh": 26
+      "noghteh": 26,
+      "harfBezan": "l08-19"
+    }
+  },
+  {
+    "persian": "دوستم",
+    "canonical": "dūstam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "my friend",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dūst",
+        "role": "stem",
+        "gloss": "friend"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "my"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l11-01"
     }
   },
   {
@@ -3155,9 +3657,24 @@
     "persian": "دیدی",
     "canonical": "dīdī",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "you saw",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "dīd",
+        "role": "stem",
+        "gloss": "saw"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l09-27"
+    }
   },
   {
     "persian": "دیر",
@@ -3468,6 +3985,52 @@
     }
   },
   {
+    "persian": "زدم",
+    "canonical": "zadam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I hit/did",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "zad",
+        "role": "stem",
+        "gloss": "did"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-35"
+    }
+  },
+  {
+    "persian": "زدیم",
+    "canonical": "zadīm",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "we hit/did",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "zad",
+        "role": "stem",
+        "gloss": "did"
+      },
+      {
+        "fin": "īm",
+        "role": "ending",
+        "gloss": "we"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-18"
+    }
+  },
+  {
     "persian": "زرد",
     "canonical": "zard",
     "register": "formal",
@@ -3529,6 +4092,17 @@
     "pos": "other",
     "gloss": "life",
     "reviewed": false
+  },
+  {
+    "persian": "زنگ",
+    "canonical": "zang",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "bell/phone call",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-27"
+    }
   },
   {
     "persian": "زود",
@@ -3639,7 +4213,31 @@
     "gloss": "hard",
     "reviewed": false,
     "sources": {
-      "noghteh": 269
+      "noghteh": 269,
+      "harfBezan": "l07-17"
+    }
+  },
+  {
+    "persian": "سخته",
+    "canonical": "sakhteh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "it's hard",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "sakht",
+        "role": "stem",
+        "gloss": "hard"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "it is"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-04"
     }
   },
   {
@@ -3672,7 +4270,31 @@
     "gloss": "cold",
     "reviewed": false,
     "sources": {
-      "noghteh": 89
+      "noghteh": 89,
+      "harfBezan": "l07-16"
+    }
+  },
+  {
+    "persian": "سرده",
+    "canonical": "sardeh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "it's cold",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "sard",
+        "role": "stem",
+        "gloss": "cold"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "it is"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-10"
     }
   },
   {
@@ -4090,6 +4712,17 @@
     }
   },
   {
+    "persian": "صبر",
+    "canonical": "sabr",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "patience",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-25"
+    }
+  },
+  {
     "persian": "صحرا",
     "canonical": "sahrā",
     "register": "formal",
@@ -4355,7 +4988,8 @@
     "gloss": "Persian",
     "reviewed": false,
     "sources": {
-      "noghteh": 76
+      "noghteh": 76,
+      "harfBezan": "l10-02"
     }
   },
   {
@@ -4399,6 +5033,17 @@
     "pos": "other",
     "gloss": "only",
     "reviewed": false
+  },
+  {
+    "persian": "فکر",
+    "canonical": "fekr",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "thought",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-21"
+    }
   },
   {
     "persian": "فیل",
@@ -4520,7 +5165,8 @@
     "gloss": "work",
     "reviewed": false,
     "sources": {
-      "noghteh": 74
+      "noghteh": 74,
+      "harfBezan": "l08-12"
     }
   },
   {
@@ -4579,6 +5225,29 @@
     }
   },
   {
+    "persian": "کجاست",
+    "canonical": "kojāst",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "where is it?",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kojā",
+        "role": "stem",
+        "gloss": "where"
+      },
+      {
+        "fin": "st",
+        "role": "ending",
+        "gloss": "is it"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-24"
+    }
+  },
+  {
     "persian": "کدام",
     "canonical": "kodām",
     "register": "formal",
@@ -4606,9 +5275,24 @@
     "persian": "کردم",
     "canonical": "kardam",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "I did/made",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kard",
+        "role": "stem",
+        "gloss": "did"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-16"
+    }
   },
   {
     "persian": "کردن",
@@ -4762,12 +5446,33 @@
     "reviewed": false
   },
   {
+    "persian": "کمک",
+    "canonical": "komak",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "help",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l10-26"
+    }
+  },
+  {
     "persian": "کن",
     "canonical": "kon",
     "register": "formal",
     "pos": "other",
     "gloss": "do!/make!",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-25"
+    }
   },
   {
     "persian": "کنار",
@@ -4797,9 +5502,24 @@
     "persian": "کنم",
     "canonical": "konam",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "I do",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-14"
+    }
   },
   {
     "persian": "کنند",
@@ -4847,7 +5567,10 @@
     "register": "formal",
     "pos": "other",
     "gloss": "that/which",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l12-18"
+    }
   },
   {
     "persian": "کوچک",
@@ -4899,6 +5622,29 @@
     "reviewed": false,
     "sources": {
       "noghteh": 58
+    }
+  },
+  {
+    "persian": "کیه",
+    "canonical": "kīyeh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "who is it?",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "kī",
+        "role": "stem",
+        "gloss": "who"
+      },
+      {
+        "fin": "yeh",
+        "role": "ending",
+        "gloss": "is it"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l11-23"
     }
   },
   {
@@ -5000,15 +5746,40 @@
     "register": "formal",
     "pos": "other",
     "gloss": "said",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "goft",
+        "role": "stem",
+        "gloss": "said"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-20"
+    }
   },
   {
     "persian": "گفتم",
     "canonical": "goftam",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "I said",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "goft",
+        "role": "stem",
+        "gloss": "said"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-22"
+    }
   },
   {
     "persian": "گفتن",
@@ -5073,6 +5844,17 @@
     "reviewed": false,
     "sources": {
       "noghteh": 34
+    }
+  },
+  {
+    "persian": "لازم",
+    "canonical": "lāzem",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "necessary",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l08-16"
     }
   },
   {
@@ -5147,7 +5929,10 @@
     "register": "formal",
     "pos": "other",
     "gloss": "we/us",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l11-12"
+    }
   },
   {
     "persian": "مادر",
@@ -5439,6 +6224,29 @@
     }
   },
   {
+    "persian": "منه",
+    "canonical": "maneh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "it's me/mine",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "man",
+        "role": "stem",
+        "gloss": "me"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "it is"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l11-20"
+    }
+  },
+  {
     "persian": "مهم",
     "canonical": "mohem",
     "register": "formal",
@@ -5598,6 +6406,31 @@
     "sources": {
       "harfBezan": "l03-35"
     }
+  },
+  {
+    "persian": "می‌بینم",
+    "canonical": "mībīnam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "I see",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "bīn",
+        "role": "stem",
+        "gloss": "see"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ]
   },
   {
     "persian": "می‌تونم",
@@ -5936,6 +6769,62 @@
     }
   },
   {
+    "persian": "می‌دونم",
+    "canonical": "mīdūnam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "I know",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "dūn",
+        "role": "stem",
+        "gloss": "know"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-18"
+    }
+  },
+  {
+    "persian": "می‌دونی",
+    "canonical": "mīdūnī",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "you know",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "dūn",
+        "role": "stem",
+        "gloss": "know"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-13"
+    }
+  },
+  {
     "persian": "میراث",
     "canonical": "mīrās",
     "register": "formal",
@@ -6042,6 +6931,90 @@
     }
   },
   {
+    "persian": "می‌زنم",
+    "canonical": "mīzanam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I hit/do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-01"
+    }
+  },
+  {
+    "persian": "می‌زنه",
+    "canonical": "mīzaneh",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "he/she hits/does",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "he/she"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l11-31"
+    }
+  },
+  {
+    "persian": "می‌زنی",
+    "canonical": "mīzanī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you hit/do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-05"
+    }
+  },
+  {
     "persian": "میشه",
     "canonical": "mīsheh",
     "register": "colloquial",
@@ -6067,6 +7040,62 @@
     ],
     "sources": {
       "harfBezan": "l05-28"
+    }
+  },
+  {
+    "persian": "می‌کنم",
+    "canonical": "mīkonam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-10"
+    }
+  },
+  {
+    "persian": "می‌کنی",
+    "canonical": "mīkonī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-12"
     }
   },
   {
@@ -6174,7 +7203,106 @@
     "register": "formal",
     "pos": "other",
     "gloss": "was not",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "būd",
+        "role": "stem",
+        "gloss": "was"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-29"
+    }
+  },
+  {
+    "persian": "نبودم",
+    "canonical": "nabūdam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I wasn't",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "būd",
+        "role": "stem",
+        "gloss": "was"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-43"
+    }
+  },
+  {
+    "persian": "نبودی",
+    "canonical": "nabūdī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you weren't",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "būd",
+        "role": "stem",
+        "gloss": "was"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-35"
+    }
+  },
+  {
+    "persian": "نتونم",
+    "canonical": "natūnam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "(that) I can't",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "tūn",
+        "role": "stem",
+        "gloss": "can"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-04"
+    }
   },
   {
     "persian": "نخوردم",
@@ -6216,25 +7344,113 @@
     "persian": "ندارم",
     "canonical": "nadāram",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "I don't have",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-03"
+    }
   },
   {
     "persian": "نداره",
     "canonical": "nadāreh",
     "register": "colloquial",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "doesn't have",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "eh",
+        "role": "ending",
+        "gloss": "he/she"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-11"
+    }
   },
   {
     "persian": "نداری",
     "canonical": "nadārī",
     "register": "formal",
-    "pos": "other",
+    "pos": "verb",
     "gloss": "you don't have",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "dār",
+        "role": "stem",
+        "gloss": "have"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-06"
+    }
+  },
+  {
+    "persian": "نداشتم",
+    "canonical": "nadāshtam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I didn't have",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "dāsht",
+        "role": "stem",
+        "gloss": "had"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l08-23"
+    }
   },
   {
     "persian": "نرفتم",
@@ -6317,6 +7533,34 @@
     "reviewed": false,
     "sources": {
       "noghteh": 169
+    }
+  },
+  {
+    "persian": "نکردم",
+    "canonical": "nakardam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I didn't do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "na",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "kard",
+        "role": "stem",
+        "gloss": "did"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-17"
     }
   },
   {
@@ -6776,6 +8020,72 @@
     }
   },
   {
+    "persian": "نمی‌دونستم",
+    "canonical": "nemīdūnestam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "I didn't know",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "ne",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "dūnest",
+        "role": "stem",
+        "gloss": "knew"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-26"
+    }
+  },
+  {
+    "persian": "نمی‌دونم",
+    "canonical": "nemīdūnam",
+    "register": "colloquial",
+    "pos": "verb",
+    "gloss": "I don't know",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "ne",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "dūn",
+        "role": "stem",
+        "gloss": "know"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l12-12"
+    }
+  },
+  {
     "persian": "نمی‌رم",
     "canonical": "nemīram",
     "register": "colloquial",
@@ -6809,6 +8119,105 @@
     }
   },
   {
+    "persian": "نمی‌زنم",
+    "canonical": "nemīzanam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I don't hit/do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "ne",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "zan",
+        "role": "stem",
+        "gloss": "hit / do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-04"
+    }
+  },
+  {
+    "persian": "نمی‌کنم",
+    "canonical": "nemīkonam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I don't do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "ne",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-13"
+    }
+  },
+  {
+    "persian": "نمی‌کنی",
+    "canonical": "nemīkonī",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "you don't do",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "ne",
+        "role": "neg",
+        "gloss": "not"
+      },
+      {
+        "fin": "mī",
+        "role": "prefix",
+        "gloss": "ongoing / present"
+      },
+      {
+        "fin": "kon",
+        "role": "stem",
+        "gloss": "do"
+      },
+      {
+        "fin": "ī",
+        "role": "ending",
+        "gloss": "you"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l10-34"
+    }
+  },
+  {
     "persian": "نه",
     "canonical": "noh",
     "register": "formal",
@@ -6836,7 +8245,40 @@
     "register": "formal",
     "pos": "other",
     "gloss": "is not",
-    "reviewed": false
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "nīst",
+        "role": "stem",
+        "gloss": "isn’t"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-15"
+    }
+  },
+  {
+    "persian": "نیستم",
+    "canonical": "nīstam",
+    "register": "formal",
+    "pos": "verb",
+    "gloss": "I'm not",
+    "reviewed": false,
+    "parts": [
+      {
+        "fin": "nīst",
+        "role": "stem",
+        "gloss": "not"
+      },
+      {
+        "fin": "am",
+        "role": "ending",
+        "gloss": "I am"
+      }
+    ],
+    "sources": {
+      "harfBezan": "l07-33"
+    }
   },
   {
     "persian": "ها",
@@ -7073,7 +8515,21 @@
     "register": "formal",
     "pos": "other",
     "gloss": "time",
-    "reviewed": false
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l08-01"
+    }
+  },
+  {
+    "persian": "وقتی",
+    "canonical": "vaghtī",
+    "register": "formal",
+    "pos": "other",
+    "gloss": "when (joining two thoughts)",
+    "reviewed": false,
+    "sources": {
+      "harfBezan": "l12-09"
+    }
   },
   {
     "persian": "ولی",
@@ -7137,5 +8593,13 @@
     "sources": {
       "noghteh": 278
     }
+  },
+  {
+    "persian": "یه",
+    "canonical": "yeh",
+    "register": "colloquial",
+    "pos": "other",
+    "gloss": "a / one",
+    "reviewed": false
   }
 ]
