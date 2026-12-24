@@ -143,3 +143,12 @@ short a: the final ا there is read "an".
 **harf-bezan now uses these spellings (2026-12-24)**: its lessons were
 converted with `toMacron`, so the `parts` stored here changed to match
 (`mī` + `khā` + `m`). میای and می‌ره are new entries from those lessons.
+
+**Eight words spelled as they're said (2026-12-24)**: a read-through of the
+whole list found these wrong in the repos they came from. ژله is `zheleh`,
+مچ is `moch`, موز is `moz`, گوجه is `gojeh`, قصه is `ghesseh`, البته is
+`albatteh`, متشکرم is `moteshakkeram` and یعنی is `ya'nī`. موز is /mowz/ in a
+dictionary, but this list writes that sound as `o` everywhere (`jelo`, `ro`).
+
+کی had one entry meaning both "who" and "when". It now has two: `kī` is "who"
+and `key` is "when".

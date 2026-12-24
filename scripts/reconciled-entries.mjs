@@ -16,6 +16,7 @@ export const RECONCILED_KEYS = [
   'تو', 'برو', 'اومدم', 'اومدیم',
   'آقای', 'برای', 'پایین', 'توی', 'روی', 'واقعا', 'حتی', 'سوال', 'خیلی', 'اولین',
   'می‌بینم', 'یه', 'نخریدم', 'مال',
+  'ژله', 'مچ', 'موز', 'گوجه', 'قصه', 'البته', 'متشکرم', 'یعنی', 'کی',
 ];
 
 const PINNED = "long vowels written by hand - toMacron can't place them from the ASCII spelling";
@@ -457,4 +458,15 @@ export const RECONCILED_ENTRIES = [
     ],
   },
   { persian: 'مال', canonical: 'māl', register: 'formal', pos: 'noun', gloss: 'belonging to', reviewed: false },
+  // --- the source repos had the vowel or the doubled letter wrong ---
+  { persian: 'البته', canonical: 'albatteh', register: 'formal', pos: 'other', gloss: 'of course', reviewed: false },
+  { persian: 'ژله', canonical: 'zheleh', register: 'formal', pos: 'noun', gloss: 'jelly', reviewed: false, sources: { noghteh: 112 } },
+  { persian: 'قصه', canonical: 'ghesseh', register: 'formal', pos: 'noun', gloss: 'story', reviewed: false, sources: { noghteh: 251 } },
+  { persian: 'کی', canonical: 'kī', register: 'formal', pos: 'pronoun', gloss: 'who', reviewed: false },
+  { persian: 'کی', canonical: 'key', register: 'colloquial', pos: 'other', gloss: 'when', reviewed: false, sources: { harfBezan: 'l05-24' } },
+  { persian: 'گوجه', canonical: 'gojeh', register: 'formal', pos: 'noun', gloss: 'tomato', reviewed: false, sources: { noghteh: 103 } },
+  { persian: 'متشکرم', canonical: 'moteshakkeram', register: 'formal', pos: 'other', gloss: 'thank you', reviewed: false },
+  { persian: 'مچ', canonical: 'moch', register: 'formal', pos: 'noun', gloss: 'wrist', reviewed: false, sources: { noghteh: 240 } },
+  { persian: 'موز', canonical: 'moz', register: 'formal', pos: 'noun', gloss: 'banana', reviewed: false, sources: { noghteh: 123 } },
+  { persian: 'یعنی', canonical: "ya'nī", register: 'formal', pos: 'other', gloss: 'meaning/I mean', reviewed: false },
 ];

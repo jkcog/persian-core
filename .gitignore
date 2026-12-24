@@ -2,3 +2,4 @@ CLAUDE.md
 KICKOFF_PROMPT.md
 node_modules
 dist
+__pycache__/

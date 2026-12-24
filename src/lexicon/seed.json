@@ -267,7 +267,7 @@
   },
   {
     "persian": "البته",
-    "canonical": "albateh",
+    "canonical": "albatteh",
     "register": "formal",
     "pos": "other",
     "gloss": "of course",
@@ -4144,7 +4144,7 @@
   },
   {
     "persian": "ژله",
-    "canonical": "zhaleh",
+    "canonical": "zheleh",
     "register": "formal",
     "pos": "noun",
     "gloss": "jelly",
@@ -5082,7 +5082,7 @@
   },
   {
     "persian": "قصه",
-    "canonical": "gheseh",
+    "canonical": "ghesseh",
     "register": "formal",
     "pos": "noun",
     "gloss": "story",
@@ -5604,10 +5604,18 @@
   },
   {
     "persian": "کی",
+    "canonical": "kī",
+    "register": "formal",
+    "pos": "pronoun",
+    "gloss": "who",
+    "reviewed": false
+  },
+  {
+    "persian": "کی",
     "canonical": "key",
     "register": "colloquial",
     "pos": "other",
-    "gloss": "who/when",
+    "gloss": "when",
     "reviewed": false,
     "sources": {
       "harfBezan": "l05-24"
@@ -5826,7 +5834,7 @@
   },
   {
     "persian": "گوجه",
-    "canonical": "gūjeh",
+    "canonical": "gojeh",
     "register": "formal",
     "pos": "noun",
     "gloss": "tomato",
@@ -6048,7 +6056,7 @@
   },
   {
     "persian": "متشکرم",
-    "canonical": "motshakkeram",
+    "canonical": "moteshakkeram",
     "register": "formal",
     "pos": "other",
     "gloss": "thank you",
@@ -6083,7 +6091,7 @@
   },
   {
     "persian": "مچ",
-    "canonical": "mach",
+    "canonical": "moch",
     "register": "formal",
     "pos": "noun",
     "gloss": "wrist",
@@ -6275,7 +6283,7 @@
   },
   {
     "persian": "موز",
-    "canonical": "mūz",
+    "canonical": "moz",
     "register": "formal",
     "pos": "noun",
     "gloss": "banana",
@@ -8599,7 +8607,7 @@
   },
   {
     "persian": "یعنی",
-    "canonical": "yanī",
+    "canonical": "ya'nī",
     "register": "formal",
     "pos": "other",
     "gloss": "meaning/I mean",
